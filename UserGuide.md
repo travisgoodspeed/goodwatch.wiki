@@ -154,10 +154,17 @@ to define your individual OOK devices.
 
 [[images/ook/watchandrelay.jpg]]
 
+## Jukebox
+
+The [[Jukebox]] applet transmits ASK packets on 433.92 MHz to remotely
+control a TouchTunes jukebox, skipping songs or the like.  You will
+need to know the 8-bit pin number, which is most likely `000`.
+
 ## Beacon
 
-The Beacon applet transmits your callsign over 2FSK.  We need to get
-around to rewriting it.
+The Beacon applet transmits your callsign over 2FSK.  This is
+currently disabled by default in the `Makefile`, and it will likely be
+cut when it is no longer needed as an example.
 
 
 ## POCSAG
