@@ -27,6 +27,90 @@ four jumper wires to a GoodWatch.  In addition to `VCC` and `GND`, run
 
 [[images/energytrace/hardware.jpg]]
 
+## Flashing Firmware
+
+Like the [[BootStrapLoader]], the SBW connection can be used to flash
+the firmware and read the kernel boot messages.  To flash the firmware, use
+`make sbwflash`.
+
+```
+nuc16% make sbwflash
+mspdebug tilib "prog goodwatch.elf" "load codeplug.hex"
+MSPDebug version 0.25 - debugging tool for MSP430 MCUs
+Copyright (C) 2009-2017 Daniel Beer <dlbeer@gmail.com>
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Chip info database from MSP430.dll v3.13.0.601 Copyright (C) 2013 TI, Inc.
+
+Using new (SLAC460L+) API
+MSP430_GetNumberOfUsbIfs
+MSP430_GetNameOfUsbIf
+Found FET: ttyACM1
+MSP430_Initialize: ttyACM1
+Firmware version is 31300601
+MSP430_VCC: 3000 mV
+MSP430_OpenDevice
+MSP430_GetFoundDevice
+Device: CC430F6147 (id = 0x00f5)
+3 breakpoints available
+MSP430_EEM_Init
+Chip ID data:
+  ver_id:         8135
+  ver_sub_id:     0000
+  revision:       10
+  fab:            55
+  self:           5555
+  config:         10
+  fuses:          55
+Device: CC430F6147
+Erasing...
+Programming...
+Writing 4096 bytes at 8000 [section: .text]...
+Writing 4096 bytes at 9000 [section: .text]...
+Writing 4096 bytes at a000 [section: .text]...
+Writing 4096 bytes at b000 [section: .text]...
+Writing 4096 bytes at c000 [section: .text]...
+Writing 4096 bytes at d000 [section: .text]...
+Writing 1286 bytes at e000 [section: .text]...
+Writing 3926 bytes at e506 [section: .rodata]...
+Writing   60 bytes at f45c [section: .data]...
+Writing  128 bytes at ff80 [section: .vectors]...
+Done, 29976 bytes total
+Writing   60 bytes at 1800...
+Done, 60 bytes total
+MSP430_Run
+MSP430_Close
+nuc16% 
+```
+
+Dumping the kernel dmesg uses `make sbwdmesg`.
+
+```
+nuc16% make sbwdmesg
+...
+Device: CC430F6147
+Done, 2048 bytes total
+...
+strings dmesg.bin
+Zeroed buffer for bad magic.
+----
+RNG REF LCD rtc osc CC430F6147 Recognized
+buzz cp rad This watch has a radio.
+Beginning POST.
+10 button entries are available for Jukebox.
+key but Initializing UART Booted.
+----
+RNG REF LCD rtc osc CC430F6147 Recognized
+buzz cp rad This watch has a radio.
+Beginning POST.
+key but Initializing UART Booted.
+----
+RNG REF LCD rtc osc CC430F6147 Recognized
+buzz cp rad This watch has a radio.
+Beginning POST.
+key but Initializing UART Booted.
+nuc16% 
+```
 
 ## Recording a Trace
 
