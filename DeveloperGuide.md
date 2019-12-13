@@ -260,6 +260,6 @@ cheap 433MHz remote control.
 
 Around the wiki, you will also find detailed descriptions of how the
 [[LCD]] works, a [[MemoryMap]] to decipher pointers, and a detailed
-explanation of the [[Keyboard]] driver and the original [[Casio3208]]
+explanation of the [[Keypad]] driver and the original [[Casio3208]]
 module whose pinout we clone.
 
