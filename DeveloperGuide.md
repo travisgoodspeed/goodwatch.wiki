@@ -105,14 +105,16 @@ knowing just how much of the limited battery resources it will
 consume.  Both wiring and power tracing are explained in detail on the
 [[EnergyTrace]] page.
 
-[[images/energytrace/hardware.jpg]]
+[[photos/gw20-pins.jpg]]
 
 ## Flashing with FTDI / UART
 
 If you don't have a JTAG programmer, the [[BootStrapLoader]] that is
 built into the CC430's ROM can also be used to flash the firmware.  We
 don't recommend this method because it requires six wires instead of
-four, but it works perfectly well.
+four, but it still works perfectly well.
+
+[[photos/bothclocks.jpg]]
 
 ## Kernel Debugging Messages (DMESG)
 
