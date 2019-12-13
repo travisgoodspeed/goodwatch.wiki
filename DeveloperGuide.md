@@ -203,8 +203,46 @@ without a second copy being made in Data memory (SRAM).
 
 ```C
 uint16_t a = 0xdead;        //Two bytes of SRAM, two bytes of Flash.
-const uint16_t a = 0xbeef;  //Just two bytes of Flash.
+const uint16_t b = 0xbeef;  //Just two bytes of Flash.
 
+```
+
+### Use the CPU and Radio Sparingly
+
+The GoodWatch only has 100mAh in its CR2016 battery, and you'll want
+to conserve these at all cost by paying attention to your applet's
+duty cycle and frequently measuring with [[EnergyTrace]].
+
+In general, non-radio apps should keep the CPU off as much as
+possible, do what little work they need to in the `_draw()` function.
+For example, the [[ClockApplet]]'s `clock_draw()` function only calls
+`draw_time()` as needed, and that function only draws those digits
+which have recently changed.  It is also careful to use `int2bcd()`
+with a ROM lookup table to avoid expensive divisions by 10.
+
+Similarly, the radio takes quite a bit of power and ought to be turned
+off when it's not in use.  `pager.c`, the [[POCSAG]] receiver, turns
+the radio off between timeslots to drop consumption from 16mA to 1mA.
+You might also notice that the LCD goes dim on CC430F6137 chips while
+the radio remains active, due to an undocumented errata involving the
+charge pump.
+
+To prevent a poorly written applet from killing the battery, the watch
+will automatically revert to the clock after three minutes without a
+button press.  If you know that the applet should remain in this mode,
+you should make the `/` button show the time and clear the timer
+during the draw phase.
+
+```C
+//! Draw the stopwatch app and handle its input.
+void stopwatch_draw(int forced){
+  uint8_t subhex;
+  
+  /* The stopwatch is special in that it never times out.  Be very
+     careful when doing this, because a minor bug might kill the
+     battery.
+   */
+  app_cleartimer();
 ```
 
 ## RTFM
@@ -222,3 +260,4 @@ Around the wiki, you will also find detailed descriptions of how the
 [[LCD]] works, a [[MemoryMap]] to decipher pointers, and a detailed
 explanation of the [[Keyboard]] driver and the original [[Casio3208]]
 module whose pinout we clone.
+
