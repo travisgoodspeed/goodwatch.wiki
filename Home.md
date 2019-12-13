@@ -14,7 +14,9 @@ Documentation](https://goodwatch.org/doxygen/) of our source code, the
 [public website](https://goodwatch.org/), or the [github
 repository](https://github.com/travisgoodspeed/goodwatch), or the
 [issue tracker](https://github.com/travisgoodspeed/goodwatch/issues).
-A [[UserGuide]] explains how to use the watch once you're wearing it.
+A [[UserGuide]] explains how to use the watch once you're wearing it,
+and a [[DeveloperGuide]] explains how toget started with adding your
+own features or fixing our bugs.
 
 [[photos/gfskbeacon.jpg]]
 

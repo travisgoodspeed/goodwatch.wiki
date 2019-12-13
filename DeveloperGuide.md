@@ -125,3 +125,100 @@ over JTAG.
 
 *TODO*
 
+
+## Some Handy Tips
+
+Coding for firmware can be frustrating, but here are some handy tips
+that might things go more smoothly.
+
+### Cross Compile for your Desktop
+
+Earlier in this document, it was suggested that you ought to have at
+least two watches, one to wear and a second one permanently tethered
+to your workstation for development.  Even better than that is to run
+the code directly on your desktop, so that you know it's correct
+before ever running it on real hardware.
+
+In the GoodWatch firmware, this is done by libraries in the
+`firmware/libs` directory, which are either compiled for the host
+operating system with `STANDALONE` defined or compiled for the MSP430
+microcontroller without it being defined.  The test case can then be
+made of a `main()` method.
+
+For example, this is how the disassembler library used by the hex
+editor tests itself.
+
+```C
+#ifdef STANDALONE
+
+#include<stdio.h>
+#include<assert.h>
+
+//! Print the current instruction to the unix console, for testing.
+void asm_print(){/*...*/}
+
+//! Unix command-line tool for testing.
+int main(){
+  printf("Testing the MSP430 disassembler:\n");
+
+  //3FFF is an unconditional jump to self.
+  asm_dis(0xdead, 0x3FFF, 0, 0);
+  asm_print();
+  assert(jumptarget==0xdead);
+  assert(type==JUMPOP);
+
+  //2002 is jnz     $+6 
+  asm_dis(0x013a, 0x2002, 0, 0);
+  asm_print();
+  assert(jumptarget==0x0140);
+  assert(type==JUMPOP);
+
+  //430F is mov r14, r15
+  asm_dis(0, 0x4e0F, 0, 0);
+  asm_print();
+  assert(type==TWOOP);
+  assert(!strcmp(opstr,"mov"));
+
+  ...
+```
+
+### Use Types with Explicit Sizes
+
+The MSP430 has a native word size of 16 bits, while your desktop
+likely has 32-bit ones.  If you include `stdint.h` and use its integer
+definitions, your code will be more likely to run the same in testing as
+it does on the target hardware.
+
+```C
+int a;      // Might be 16 bits or might be 32.
+uint16_t b; // Always 16 bits.
+```
+
+### Use SRAM Sparingly
+
+In Unix, you might be used to simply declaring a variable as writable,
+even if you don't intend to write to it.  In firmware, declaring a
+variable as `const` allows it to remain only in code memory (Flash),
+without a second copy being made in Data memory (SRAM).
+
+```C
+uint16_t a = 0xdead;        //Two bytes of SRAM, two bytes of Flash.
+const uint16_t a = 0xbeef;  //Just two bytes of Flash.
+
+```
+
+## RTFM
+
+Solid documentation exists in both code comments and this wiki for
+many of the applets.  Before writing your own, read up on how the
+[[HexApplet]] allows exploration of memory, the [[ClockApplet]] shows
+the time, the [[CounterApplet]] measures a transmitter's frequency,
+while the [[MorseApplet]] transmits CW, the [[Jukebox]] app controls
+TouchTunes jukeboxes, and the [[POCSAG]] app can receive pager
+messages from DAPNET.  The [[OOK_Example]] shows you how to clone a
+cheap 433MHz remote control.
+
+Around the wiki, you will also find detailed descriptions of how the
+[[LCD]] works, a [[MemoryMap]] to decipher pointers, and a detailed
+explanation of the [[Keyboard]] driver and the original [[Casio3208]]
+module whose pinout we clone.
