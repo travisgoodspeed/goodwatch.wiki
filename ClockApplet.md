@@ -28,11 +28,14 @@ Hold `7` to run the POST test, `8` to display the callsign, `9` for
 the day of the week, and `/` for the date.  `4` shows the `GITHASH` of
 the firmware, `5` the date on which the firmware was compiled, `6`
 toggles the CPU load indicator, and `*` displays the part number of
-the CPU.  `1` shows the battery voltage.  `0` shows the name of the
+the CPU.  `=` shows the battery voltage.  `0` shows the name of the
 working channel, and `.` shows the frequency.
 
-All unused buttons will simply blank the screen.  In the future, we
-might make some shortcut to the currently selected applet.
+The `1`, `2`, `3`, `-` row is optionally passed to the `.fallthrough` handler
+of the applet.  The Hebrew applet uses this to show the current Hebrew calender
+date and day of week from the home screen.
+
+All unused buttons will simply blank the screen.
 
 ## Setting the Time
 
