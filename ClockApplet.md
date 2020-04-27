@@ -32,7 +32,7 @@ the CPU.  `=` shows the battery voltage.  `0` shows the name of the
 working channel, and `.` shows the frequency.
 
 The `1`, `2`, `3`, `-` row is optionally passed to the `.fallthrough` handler
-of the applet.  The Hebrew applet uses this to show the current Hebrew calender
+of the applet.  The Hebrew applet uses this to show the current Hebrew calendar
 date and day of week from the home screen.
 
 All unused buttons will simply blank the screen.
