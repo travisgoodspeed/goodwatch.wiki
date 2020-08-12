@@ -4,7 +4,7 @@ Howdy y'all,
 
 The GoodWatch is a clone of the Casio 3208 watch module, replacing
 that module in the CA-53W and CA-506 series watches.  It is built
-around the CC430F6137 RFSoC, allowing for years of battery life with
+around the CC430F6147 RFSoC, allowing for years of battery life with
 convenient C programming.  The second model adds a 70cm amateur radio
 transceiver.
 
