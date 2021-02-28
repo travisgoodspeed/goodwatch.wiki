@@ -25,7 +25,7 @@ applet.
 The watch begins in the Clock applet, and resets to that applet after
 a few minute from most other applets.
 
-Pressing the Program button switches to a programming mode, where the
+Pressing the Set button switches to a programming mode, where the
 hour, minute and date can be changed; the seconds are held at zero
 until the minute is finished being set.
 
@@ -38,6 +38,9 @@ ought to be invisible except when the watch is really busy.
 
 To tell the time in the dark, hold `+` for the watch to beep the time
 in Morse code.
+
+The third row (`123-`) of buttons sometimes do something in the
+selected Applet without changing modes.
 
 ## Alarm
 
@@ -90,9 +93,51 @@ Holding the `4` button will disassemble the current instruction, as best
 the 7-segment display can handle.  AM and PM show the two bits of the
 `As` field, and `/` shows the one bit of the `Ad` field.
 
+## Phonebook
+
+The phonebook is defined in your `config.h` file, like so:
+
+```
+#define PHONEBOOK \
+  "Travis  " "555-3811" "\n" \
+  "Bob  555" "555-0321" "\n" \
+  "AAA  800" "222-4357" "\n" \
+  "Last    " "555-2358" "\n"
+```
+
+Inside the app, you can press `+` to move to the next row, and `0` to
+move to the next word of a row.  So it it shows `Travis` and you want
+Travis's number, press `+` to advance to the next word.  If you want
+Bob, AAA, or Last's number, then hit `0` to move on.
+
+When you exit the app back to the Clock, there's a fallthrough menu on
+the second row.  `1`, `2`, `3`, and `-` display the first, second,
+third and fourth lines of the entry.
+
+Only 8 characters are supported per word, and each line must end with
+`\n`.
+
 ## Calibrate
 
+Calibrate allows you to add or subtract a realtime clock calibration
+in unites of 2ppm, which is handy if you find your watch slowly
+gaining or losing time.  Positive values slow the watch, and negative
+values speed it up.  `-28` seems to be a reasonable default value.
+
 ## RNG
+
+This app generates a random number and displays it on the screen.  `0`
+generates the number, `7` displays it in hex and `/` displays it in
+decimal.
+
+## Beats
+
+This app implements [Swatch Internet
+Time](https://en.wikipedia.org/wiki/Swatch_Internet_Time), a failed
+attempt at metric time in the UTC+1 timezone from Swatch's Beats
+watches.  Be sure that your time offset in `config.h` is accurate.
+
+
 
 # Radio Applications
 
@@ -157,8 +202,31 @@ to define your individual OOK devices.
 ## Jukebox
 
 The [[Jukebox]] applet transmits ASK packets on 433.92 MHz to remotely
-control a TouchTunes jukebox, skipping songs or the like.  You will
-need to know the 8-bit pin number, which is most likely `000`.
+control a TouchTunes jukebox, skipping songs or the like.  The
+following buttons are found within the app.
+
+```
+  ____________________
+ / ,---------------.  \
+ | |    JUKEBOX    |  |
+ | `---------------'  |
+ | [7]  [8]  [9]  [%] |
+ | power ^  editQ     |
+ | [4]  [5]  [6]  [X] |
+ | <--  O K  -->      |
+ | [1]  [2]  [3]  [-] |
+ | pause v  saveQ     |
+ | [0]  [.]  [=]  [+] |
+ \_skip_______________/  
+```
+
+Some boxes are protected by an 8-bit pin number.  `000` is the
+default, but you can enter a new one with the Set button inside the
+app.
+
+After exiting the Jukebox into the Clock application, the fallthrough
+row sends popular commands.  `1` is Pause, `3` is Power, and `-` is
+Skip.  `2` is not yet used.
 
 ## Beacon
 
