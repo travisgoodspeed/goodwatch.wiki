@@ -19,9 +19,8 @@ We no longer support GCC4.
 
 ## GCC4 Compiler Toolchain
 
-We used to support the GCC4 toolchain that ships with Debian.  It is
-now deprecated, but you might have luck in an emergency with the
-`Makefile.gcc4` target.
+We do not support the GCC4 toolchain that ships with some Linux
+distributions.
 
 
 ## Flashing with JTAG / SBW
