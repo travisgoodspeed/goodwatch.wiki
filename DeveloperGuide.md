@@ -11,11 +11,12 @@ develop on one watch, while periodically flashing firmware to the
 other watch, which you'll wear.
 
 
-## GCC8 Compiler Toolchain
+## GCC9 Compiler Toolchain
 
-In 2020, we switched to the [GCC8 for
-MSP430](http://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/latest/index_FDS.html).
-We no longer support GCC4.
+We now use [GCC9 for
+MSP430](https://www.ti.com/tool/MSP430-GCC-OPENSOURCE).  Its `bin` directory should be in your `$PATH`, and the support files packages should be available at `/opt/msp430-gcc-support-files`.
+
+
 
 ## GCC4 Compiler Toolchain
 
